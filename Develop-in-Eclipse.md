@@ -1,17 +1,13 @@
 > Even if this is your first encounter with **Cubrid Migration Toolkit(CMT)**, simply following this guide will take you all the way from cloning the repo -> building -> running & debugging in on sitting. Everything below assumes **Eclipse IDE 2025-03**.
 
-## Table of Contents
-
 ## Prerequisites
 
-Component | Recommended Version | Install / Verify
+Component | Recommended Version | Download
 -- | -- | --
-Eclipse IDE for RCP and RAP Developers | 2025‑03 | Download from https://www.eclipse.org/downloads/packages/release/2025-03/r
-Java Development Kit (JDK) | 21 | Check with java -version. Install from https://adoptium.net/temurin/releases/?os=any&arch=any&version=21
-Apache Maven | ≥ 3.9 | Verify with mvn ‑v
-Git | ≥ 2.40 | Verify with git --version
-
-> CMT relies on proprietary **CUBRID Eclipse plug-ins** that are **not** on the Eclipse Marketplace. You must install them manually via a P2 update site.
+Eclipse IDE for RCP and RAP Developers | 2025‑03 | https://www.eclipse.org/downloads/packages/release/2025-03/r
+Java Development Kit (JDK) | 21 | https://adoptium.net/temurin/releases/?os=any&arch=any&version=21
+Apache Maven | ≥ 3.9.0 | https://maven.apache.org/download.cgi
+Git | ≥ 2.40 | https://git-scm.com/downloads
 
 ## Clone the Source
 Open a terminal, cd into your workspace directory and run:
@@ -29,12 +25,12 @@ cd cubrid-migration
 
 ## Install the CUBRID Eclipse Plug-ins
 1. In Eclipse opne **`Help ▸ Install New Software…`**
-2. Paste the following URL into the **Work with** field and hit Enter:
+2. Paste the following URL into the **`Work with`** field and hit Enter:
 ```
 https://ftp.cubrid.org/CUBRID_Tools/Dev/p2-site/
 ```
-3. Once the bundles load, **Select All -> Next**
-4. Walk through the wizard -> Finish
+3. Once the bundles load, Select All ▸ Next
+4. Walk through the wizard ▸ Finish
 5. Click **Restart Now** when prompted.
 
 > After restart you can check installation via **About Eclipse ▸ Installation Details** - search for `cubrid`.
@@ -42,7 +38,7 @@ https://ftp.cubrid.org/CUBRID_Tools/Dev/p2-site/
 ## Import the Project
 1. **`File ▸ Import...`**
 2. Choose **`Maven ▸ Existing Maven Project`**
-3. Set Root Directory to the cloned `cubrid-migration` folder -> Finish
+3. Set Root Directory to the cloned `cubrid-migration` folder ▸ Finish
 4. Wait untill the Progress view is quiet (the first dependency resolve can take several minutes).
 5. If you still see red markers, run **`Project ▸ Maven ▸ Update Project...`**.
 6. If Eclipse pops up Tycho Project Configurators install dialog, click **Cancel**.
@@ -51,31 +47,31 @@ https://ftp.cubrid.org/CUBRID_Tools/Dev/p2-site/
 ## Run & Debug
 #### Desktop Mode
 Graphical Desktop Edition (RCP).
-1. Toolbar 🐞 Debug ▼ -> **`Debug Configurations…`**
-2. Right-click **`Eclipse Application`** -> New
+1. Toolbar 🐞 Debug ▼ ▸ **`Debug Configurations…`**
+2. Right-click **`Eclipse Application`** ▸ New
 3. Name: `desktop.product`
 4. Program to Run: `com.cubrid.cubridmigration.product`
-5. Plug-ins tab -> Add Required Plug-ins
-6. Apply -> Debug
+5. Plug-ins tab ▸ Add Required Plug-ins
+6. Apply ▸ Debug
 
 #### Console Mode
 Command-line edition for scripted migrations.
-1. **`Debug Configurations...`** -> **`Java Application`** -> New
+1. **`Debug Configurations...`** ▸ **`Java Application`** ▸ New
 2. Name: `console.product`
 3. Project: `com.cubrid.cubridmigration.command`
 4. Main class: click Search..., type `DoMigration`, select `DoMigration - com.cubrid.cubridmigration.command`
-5. Arguments tab -> Program arguments, e.g.
+5. Arguments tab ▸ Program arguments, e.g.
 ```
 start C:/migration_script.xml
 ```
-6. Apply -> Debug
+6. Apply ▸ Debug
 
 ## Did you install Tycho Project Configurators?
 when M2E detects plug-in projects it suggests installing **Tycho Project Configurators**. **Do not** install them - CMT ships its own Tycho setup and extra configurators will clash.
 
 #### Remove Tycho Configuratiors (recommended)
 1. **`Help ▸ About Eclipse ▸ Installation Details`**
-2. Select Tycho Project Configurators -> Uninstall... -> restart Eclipse
+2. Select Tycho Project Configurators ▸ Uninstall... ▸ restart Eclipse
 3. After restart run **`Project ▸ Maven ▸ Update Project...`** to resync metadata.
 
 #### Manual Lifecycle Mapping
