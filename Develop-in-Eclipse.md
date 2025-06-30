@@ -1,4 +1,4 @@
-> Even if this is your first encounter with **Cubrid Migration Toolkit(CMT)**, simply following this guide will take you all the way from cloning the repo -> building -> running & debugging in on sitting. Everything below assumes **Eclipse IDE 2025-03**.
+> New to developing CUBRID Migration Toolkit (CMT) with Eclipse? Follow this step-by-step guide and you'll go from cloning the repository to building, running, and debugging, all in one sitting. This guide assumes Eclipse IDE 2025-03.
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ Apache Maven | ≥ 3.9.0 | https://maven.apache.org/download.cgi
 Git | ≥ 2.40 | https://git-scm.com/downloads
 
 ## Clone the Source
-Open a terminal, cd into your workspace directory and run:
+Open a terminal, move to your workspace directory, and run:
 ```
 # 1) Clone the offical repo
 git clone https://github.com/CUBRID/cubrid-migration.git
@@ -18,64 +18,62 @@ git clone https://github.com/CUBRID/cubrid-migration.git
 # 2) Enter the repo
 cd cubrid-migration
 
-# 3) First build: downloads a lot of Maven artifacts, so be patient
+# 3) First build - downloads a lot of Maven artifacts, so be patient
 ./build.sh   # macOS / Linux
 ./build.ps1  # Windows PowerShell
 ```
 
 ## Install the CUBRID Eclipse Plug-ins
-1. In Eclipse opne **`Help ▸ Install New Software…`**
-2. Paste the following URL into the **`Work with`** field and hit Enter:
+1. In Eclipse opne **Help ▸ Install New Software…**
+2. Paste the following URL into the **Work with** field and press Enter:
 ```
 https://ftp.cubrid.org/CUBRID_Tools/Dev/p2-site/
 ```
-3. Once the bundles load, Select All ▸ Next
-4. Walk through the wizard ▸ Finish
-5. Click **Restart Now** when prompted.
+3. Once the plug-in list load, click **Select All ▸ Next**.
+4. Complete the wizard and click **Finish**.
+5. When prompted, restart Eclipse.
 
-> After restart you can check installation via **About Eclipse ▸ Installation Details** - search for `cubrid`.
+> Verify the installation via **Help ▸ About Eclipse IDE ▸ Installation Details** search for `cubrid`.
 
 ## Import the Project
-1. **`File ▸ Import...`**
-2. Choose **`Maven ▸ Existing Maven Project`**
-3. Set Root Directory to the cloned `cubrid-migration` folder ▸ Finish
-4. Wait untill the Progress view is quiet (the first dependency resolve can take several minutes).
-5. If you still see red markers, run **`Project ▸ Maven ▸ Update Project...`**.
-6. If Eclipse pops up Tycho Project Configurators install dialog, click **Cancel**.
-  - If you've already installed it, proceed to "Did you install Tycho Project Configurators?" below.
+1. **File ▸ Import...**
+2. Select **Maven ▸ Existing Maven Projects**.
+3. Set **Root Directory** to the cloned `cubrid-migration` folder and click **Finish**.
+4. Wait until the Progress view is idle (the first dependency resolution may take several minutes).
+5. If red error markers remain, run **Project ▸ Maven ▸ Update Project...**.
+6. If Eclipse proposes installing **Tycho Project Configurators**, click **Cancel**.
+> If you've already installed it, proceed to "Did you install Tycho Project Configurators?" below.
 
 ## Run & Debug
-#### Desktop Mode
-Graphical Desktop Edition (RCP).
-1. Toolbar 🐞 Debug ▼ ▸ **`Debug Configurations…`**
-2. Right-click **`Eclipse Application`** ▸ New
+#### Desktop Mode (RCP)
+1. Toolbar **Debug ▼ ▸ Debug Configurations…**
+2. Right-click **Eclipse Application ▸ New**.
 3. Name: `desktop.product`
 4. Program to Run: `com.cubrid.cubridmigration.product`
-5. Plug-ins tab ▸ Add Required Plug-ins
-6. Apply ▸ Debug
+5. On the **Plug-ins** tab click **Add Required Plug-ins**.
+6. **Apply ▸ Debug**.
 
-#### Console Mode
-Command-line edition for scripted migrations.
-1. **`Debug Configurations...`** ▸ **`Java Application`** ▸ New
+#### Console Mode (CLI)
+1. **Debug Configurations... ▸ Java Application ▸ New**.
 2. Name: `console.product`
 3. Project: `com.cubrid.cubridmigration.command`
-4. Main class: click Search..., type `DoMigration`, select `DoMigration - com.cubrid.cubridmigration.command`
-5. Arguments tab ▸ Program arguments, e.g.
+4. Main class: click **Search...**, type `DoMigration`, select `DoMigration - com.cubrid.cubridmigration.command`
+5. **Arguments** tab ▸ **Program arguments**, e.g.
 ```
 start C:/migration_script.xml
 ```
-6. Apply ▸ Debug
+6. **Apply ▸ Debug**.
 
 ## Did you install Tycho Project Configurators?
-when M2E detects plug-in projects it suggests installing **Tycho Project Configurators**. **Do not** install them - CMT ships its own Tycho setup and extra configurators will clash.
+whenever M2E detects plug-in-style projects it pops up a prompt to install **Tycho Project Configurators**. **Skip this prompt**. CMT already includes its own Tycho setup, and adding extra configurators will cause conflicts. If you have already installed them, choose one of the two fixes below.
 
-#### Remove Tycho Configuratiors (recommended)
-1. **`Help ▸ About Eclipse ▸ Installation Details`**
-2. Select Tycho Project Configurators ▸ Uninstall... ▸ restart Eclipse
-3. After restart run **`Project ▸ Maven ▸ Update Project...`** to resync metadata.
+#### Remove Tycho Configuratiors
+1. **Help ▸ About Eclipse ▸ Installation Details**.
+2. Select Tycho Project Configurators and click **Uninstall...**, then restart Eclipse.
+3. After restart, run **Project ▸ Maven ▸ Update Project...** to resynchronise metadata.
 
 #### Manual Lifecycle Mapping
-1. **`Windows ▸ Preferences ▸ Maven ▸ Lifecycle mapping`**, press `Open workspace lifecycle mappings metadata`, then switch to the `Source` view.
+1. **Windows ▸ Preferences ▸ Maven ▸ Lifecycle mapping** and click **Open workspace lifecycle mappings metadata**, then switch to the **Source** view.
 2. Write the following configuration, save the file, and restart Eclipse.
 ```xml
 <lifecycleMappingMetadata>
