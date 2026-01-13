@@ -72,7 +72,7 @@ Once the configuration generation is complete, launch IntelliJ IDEA to load the 
 
 1. Open IntelliJ IDEA and click **File > Open**.
 2. Select the generated project folder located under the workspace root (e.g., CMT/cubrid-migration-idea).
-> Note: You must open the **generated folder **(`cubrid-migration-idea`), not the original source folder (`cubrid-migration`), for the IntelliJ-specific settings and Run Configurations to load correctly.
+> Note: You must open the **generated folder**(`cubrid-migration-idea`), not the original source folder (`cubrid-migration`), for the IntelliJ-specific settings and Run Configurations to load correctly.
 3. Once opened, IDEA will automatically index the modules and dependencies.
 
 ### 4.1 Project SDK Setup
