@@ -5,7 +5,7 @@ Since CMT is originally designed based on the Eclipse RCP(Rich Client Platform),
 > ⚠️ Limitations
 > * Currently, this tool supports running and debugging **only the CMT GUI (Eclipse RCP based)** application.
 > * It **does not** support running or debugging the CMT Console version.
-> * For full compatibility and a stable debugging environment for all features, we strongly recommend [using the Eclipse IDE](https://github.com/CUBRID/cubrid-migration/wiki/Develop-in-Eclipse)
+> * For full compatibility and a stable debugging environment for all features, we strongly recommend [using the Eclipse IDE](https://github.com/CUBRID/cubrid-migration/wiki/Develop-in-Eclipse).
 
 ## 1. Prerequisites
 Before starting the configuration, please ensure the following requirements are met.
@@ -27,7 +27,7 @@ For a smooth configuration, it is recommended to place all relevant repositories
 CMT/
 ├── cubrid-migration/          # Main CMT source code
 ├── cmt-idea-config-generator/ # Config generator source code
-└── cubrid-migration-idea/     # (Generated) Project configuration for IntelliJ
+└── cubrid-migration-idea/     # Generated project configuration for IntelliJ
 ```
 ### Checkout Source Code (Clone)
 ```shell
@@ -45,10 +45,10 @@ git clone https://github.com/Srltas/cmt-idea-config-generator.git
 ## 3. Generate IntelliJ Configuration Files
 This step analyzes the Eclipse project structure and generates modules and configuration files for IntelliJ IDEA.
 
-1. Navigate to the `cmt-idea-config-generator`directory.
-2. Execute the script aapropriate for your operating system.
+1. Navigate to the `cmt-idea-config-generator` directory.
+2. Execute the script appropriate for your operating system.
 
-You must specify the Eclipse plugins folder path using the **`-e`option**.
+You must specify the Eclipse plugins folder path using the **`-e` option**.
 
 **Mac/Linux(Bash):**
 ```shell
@@ -72,7 +72,7 @@ Once the configuration generation is complete, launch IntelliJ IDEA to load the 
 
 1. Open IntelliJ IDEA and click **File > Open**.
 2. Select the generated project folder located under the workspace root (e.g., CMT/cubrid-migration-idea).
-> Note: You must open the **generated folder**(`cubrid-migration-idea`), not the original source folder (`cubrid-migration`), for the IntelliJ-specific settings and Run Configurations to load correctly.
+> Note: You must open the **generated folder** (`cubrid-migration-idea`), not the original source folder (`cubrid-migration`), for the IntelliJ-specific settings and Run Configurations to load correctly.
 3. Once opened, IDEA will automatically index the modules and dependencies.
 
 ### 4.1 Project SDK Setup
@@ -86,7 +86,7 @@ After opening the project, you need to explicitly specify the Java version.
 ## 5. Run and Debug
 The configuration tool has automatically generated the necessary **Run Configuration**.
 
-1. Click the Run Configuration dropdown in the top-right toolbar of IntelliJ.
+1. Click the Run Configuration selector in the top-right toolbar of IntelliJ IDEA.
 2. Select **`CMT Desktop`**.
 3. Click the **Run (▶)** or **Debug (🐞)** button to start.
 
