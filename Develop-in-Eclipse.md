@@ -1,4 +1,6 @@
-> New to developing CUBRID Migration Toolkit (CMT) with Eclipse? Follow this step-by-step guide and you'll go from cloning the repository to building, running, and debugging, all in one sitting. This guide assumes Eclipse IDE 2025-03.
+New to developing CUBRID Migration Toolkit (CMT) with Eclipse?  
+Follow this step-by-step guide and you'll go from cloning the repository to building, running, and debugging, all in one sitting.  
+This guide assumes Eclipse IDE 2025-03.
 
 ## Prerequisites
 
