@@ -88,6 +88,9 @@ The configuration tool has automatically generated the necessary **Run Configura
 
 1. Click the Run Configuration selector in the top-right toolbar of IntelliJ IDEA.
 2. Select **`CMT Desktop`**.
+> **Note for macOS Users**<br>
+> If you are running on macOS, you must add the `-XstartOnFirstThread` flag to the **VM options**.<br>
+> * **Configuration Step:** Open "Edit Configurations..." from the selector menu and add the flag to the **VM options** field.
 3. Click the **Run (▶)** or **Debug (🐞)** button to start.
 
 Once the CMT application launches successfully, you can utilize the powerful features of IntelliJ IDEA for development and debugging.
