@@ -3,8 +3,6 @@ This document provides a guide on how to configure the development and debugging
 Since CMT is originally designed based on the Eclipse RCP(Rich Client Platform), you must use the **`cmt-idea-config-generator`** tool to generate IntelliJ-compatible configuration files and Run Configurations for a seamless experience in IntelliJ IDEA.
 
 > ⚠️ Limitations
-> * Currently, this tool supports running and debugging **only the CMT GUI (Eclipse RCP based)** application.
-> * It **does not** support running or debugging the CMT Console version.
 > * For full compatibility and a stable debugging environment for all features, we strongly recommend [using the Eclipse IDE](https://github.com/CUBRID/cubrid-migration/wiki/Develop-in-Eclipse).
 
 ## 1. Prerequisites
@@ -87,10 +85,7 @@ After opening the project, you need to explicitly specify the Java version.
 The configuration tool has automatically generated the necessary **Run Configuration**.
 
 1. Click the Run Configuration selector in the top-right toolbar of IntelliJ IDEA.
-2. Select **`CMT Desktop`**.
-> **Note for macOS Users**<br>
-> If you are running on macOS, you must add the `-XstartOnFirstThread` flag to the **VM options**.<br>
-> * **Configuration Step:** Open "Edit Configurations..." from the selector menu and add the flag to the **VM options** field.
+2. Select **`CMT Desktop` or `CMT Console`**.
 3. Click the **Run (▶)** or **Debug (🐞)** button to start.
 
 Once the CMT application launches successfully, you can utilize the powerful features of IntelliJ IDEA for development and debugging.
