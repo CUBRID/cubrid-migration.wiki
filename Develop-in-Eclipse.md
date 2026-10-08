@@ -8,7 +8,7 @@ Component | Recommended Version | Download
 -- | -- | --
 Eclipse IDE for RCP and RAP Developers | 2025‑03 | https://www.eclipse.org/downloads/packages/release/2025-03/r
 Java Development Kit (JDK) | 21 | https://adoptium.net/temurin/releases/?os=any&arch=any&version=21
-Apache Maven | ≥ 3.9.0 | https://maven.apache.org/download.cgi
+Apache Maven | 3.9.x (3.10 or later is not supported) | https://maven.apache.org/download.cgi
 Git | ≥ 2.40 | https://git-scm.com/downloads
 
 ## Clone the Source
